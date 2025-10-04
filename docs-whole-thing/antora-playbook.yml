@@ -1,0 +1,24 @@
+site:
+  title: Magic Site
+  start_page: docs-not-app::index.adoc
+content:
+  sources:
+    - url: target/docs
+      #      start_path: docs-not-app
+      branches: HEAD
+    #    - url: target/docs
+    #      start_path: docs-no-gen-docs
+    #      branches: HEAD
+    #    - url: target/docs
+    #      start_path: docs-with-gen-docs
+    #      branches: HEAD
+
+    - url: https://gitlab.com/antora/demo/demo-component-a.git
+      branches: HEAD
+    - url: https://gitlab.com/antora/demo/demo-component-b.git
+      branches: [ v2.0, v1.0 ]
+      start_path: docs
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true

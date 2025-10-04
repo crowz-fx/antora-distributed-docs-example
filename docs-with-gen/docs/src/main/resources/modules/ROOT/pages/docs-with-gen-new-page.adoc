@@ -1,0 +1,3 @@
+= docs-with-gen new page
+
+You've found a new page.

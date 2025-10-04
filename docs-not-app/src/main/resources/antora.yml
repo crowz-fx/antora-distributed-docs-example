@@ -1,0 +1,6 @@
+name: docs-not-app
+version: 1.12.0
+title: Docs Not App
+start_page: index.adoc
+nav:
+  - modules/ROOT/nav.adoc

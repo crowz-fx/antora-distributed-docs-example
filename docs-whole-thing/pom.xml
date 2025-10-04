@@ -1,0 +1,129 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.crowzfx.docs</groupId>
+        <artifactId>root-parent-pom</artifactId>
+        <version>3.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>docs-whole-thing</artifactId>
+    <version>1.96.2-SNAPSHOT</version>
+
+    <packaging>pom</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.crowzfx.docs</groupId>
+            <artifactId>docs-no-gen-docs</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.crowzfx.docs</groupId>
+            <artifactId>docs-not-app</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.crowzfx.docs</groupId>
+            <artifactId>docs-with-gen-docs</artifactId>
+        </dependency>
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.crowzfx.docs</groupId>
+                <artifactId>docs-no-gen-docs</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>com.crowzfx.docs</groupId>
+                <artifactId>docs-not-app</artifactId>
+                <version>1.12.0-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>com.crowzfx.docs</groupId>
+                <artifactId>docs-with-gen-docs</artifactId>
+                <version>2.3.12-SNAPSHOT</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <!-- Not needed but for ref -->
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/docs-jars</outputDirectory>
+                            <overWriteReleases>false</overWriteReleases>
+                            <overWriteSnapshots>false</overWriteSnapshots>
+                            <overWriteIfNewer>true</overWriteIfNewer>
+                        </configuration>
+                    </execution>
+                    <!-- Actual magic beans -->
+                    <execution>
+                        <id>unpack-dependencies</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>unpack-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <excludes>**/*.properties,**/*.pom</excludes>
+                            <outputDirectory>${project.build.directory}/docs</outputDirectory>
+                            <!--                            <useSubDirectoryPerArtifact>true</useSubDirectoryPerArtifact>-->
+                            <stripType>true</stripType>
+                            <stripVersion>true</stripVersion>
+                            <overWriteReleases>false</overWriteReleases>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- This plugin is to trick antora to think this is a repo -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>trick-antora-git-crap-init</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <workingDirectory>${project.build.directory}/docs</workingDirectory>
+                            <executable>git</executable>
+                            <arguments>init</arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>trick-antora-git-crap-commit</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <workingDirectory>${project.build.directory}/docs</workingDirectory>
+                            <executable>git</executable>
+                            <commandlineArgs>commit --allow-empty -m init</commandlineArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.antora</groupId>
+                <artifactId>antora-maven-plugin</artifactId>
+                <extensions>true</extensions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

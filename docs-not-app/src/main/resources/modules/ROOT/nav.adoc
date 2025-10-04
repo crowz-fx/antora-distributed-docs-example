@@ -1,0 +1,4 @@
+* xref:index.adoc[]
+* xref:docs-not-app-new-page.adoc[]
+* xref:docs-no-gen-new-page.adoc[]
+* xref:docs-with-gen-new-page.adoc[]
